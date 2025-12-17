@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商城管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>商城管理系统</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active" data-page="dashboard">
+                    <span class="icon">🏠</span>
+                    <span>首页</span>
+                </a>
+                <a href="#" class="menu-item" data-page="users">
+                    <span class="icon">👤</span>
+                    <span>用户管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="categories">
+                    <span class="icon">📦</span>
+                    <span>商品分类管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="products">
+                    <span class="icon">📋</span>
+                    <span>商品管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="orders">
+                    <span class="icon">🏷️</span>
+                    <span>订单管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="cart">
+                    <span class="icon">💰</span>
+                    <span>购物车管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="payments">
+                    <span class="icon">📊</span>
+                    <span>支付记录管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="refunds">
+                    <span class="icon">📈</span>
+                    <span>退款记录管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="stock">
+                    <span class="icon">📦</span>
+                    <span>商品库存管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="avatars">
+                    <span class="icon">👥</span>
+                    <span>用户头像管理</span>
+                </a>
+                <a href="#" class="menu-item" data-page="addresses">
+                    <span class="icon">⚙️</span>
+                    <span>收货地址管理</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">管理控制台</h1>
+                </div>
+                <div class="header-right">
+                    <span class="user-info">admin</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="content" id="content">
+                <!-- 动态内容区域 -->
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app-enhanced.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日期格式化测试</title>
+    <script src="js/app-enhanced.js"></script>
+    <script src="js/user-app.js"></script>
+</head>
+<body>
+    <h1>日期格式化测试</h1>
+    <div id="test-results"></div>
+    
+    <script>
+        // 测试数据 - 模拟后端返回的数组格式
+        const testDateArray = [2025, 12, 17, 8, 22, 51];
+        const testDateString = '2025-12-17T08:22:51';
+        const testInvalidDate = 'invalid-date';
+        const testNull = null;
+        
+        function runTests() {
+            const results = document.getElementById('test-results');
+            
+            results.innerHTML = `
+                <h2>测试结果</h2>
+                <h3>app-enhanced.js 中的 formatDate</h3>
+                <p>数组格式: ${testDateArray} -> ${window.formatDate(testDateArray)}</p>
+                <p>字符串格式: ${testDateString} -> ${window.formatDate(testDateString)}</p>
+                <p>无效日期: ${testInvalidDate} -> ${window.formatDate(testInvalidDate)}</p>
+                <p>空值: ${testNull} -> ${window.formatDate(testNull)}</p>
+                
+                <h3>当前页面的 formatDate</h3>
+                <p>数组格式: ${testDateArray} -> ${formatDate(testDateArray)}</p>
+            `;
+        }
+        
+        // 重定义当前页面的 formatDate 用于测试
+        function formatDate(dateValue) {
+            if (!dateValue) return '-';
+            let date;
+            
+            // 处理后端返回的数组格式 [year, month, day, hour, minute, second]
+            if (Array.isArray(dateValue)) {
+                // 注意：JavaScript中月份是0-indexed，需要减去1
+                date = new Date(
+                    dateValue[0],     // year
+                    dateValue[1] - 1, // month (0-indexed)
+                    dateValue[2],     // day
+                    dateValue[3] || 0, // hour
+                    dateValue[4] || 0, // minute
+                    dateValue[5] || 0  // second
+                );
+            } else {
+                // 处理字符串格式
+                date = new Date(dateValue);
+            }
+            
+            // 验证日期是否有效
+            if (isNaN(date.getTime())) return '-';
+            
+            return date.toLocaleString('zh-CN');
+        }
+        
+        // 页面加载完成后运行测试
+        document.addEventListener('DOMContentLoaded', runTests);
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商城 - 用户中心</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>商城</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active" data-page="dashboard">
+                    <span class="icon">🏠</span>
+                    <span>首页</span>
+                </a>
+                <a href="#" class="menu-item" data-page="products">
+                    <span class="icon">📋</span>
+                    <span>商品浏览</span>
+                </a>
+                <a href="#" class="menu-item" data-page="cart">
+                    <span class="icon">💰</span>
+                    <span>购物车</span>
+                </a>
+                <a href="#" class="menu-item" data-page="orders">
+                    <span class="icon">🏷️</span>
+                    <span>我的订单</span>
+                </a>
+                <a href="#" class="menu-item" data-page="refunds">
+                    <span class="icon">📈</span>
+                    <span>退款申请</span>
+                </a>
+                <a href="#" class="menu-item" data-page="settings">
+                    <span class="icon">⚙️</span>
+                    <span>个人设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">用户中心</h1>
+                </div>
+                <div class="header-right">
+                    <span class="user-info">用户名</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="content" id="content">
+                <!-- 动态内容区域 -->
+            </div>
+        </main>
+    </div>
+
+    <script src="js/user-app.js"></script>
+</body>
+</html>
